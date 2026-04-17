@@ -6,7 +6,6 @@ import { useArtifactStore } from "../store/artifactStore";
 const Home = () => {
   const { content } = useArtifactStore();
 
-  // The panel is active only if there's text in the artifact content
   const isArtifactActive = content.length > 0;
 
   return (
@@ -18,8 +17,6 @@ const Home = () => {
         </div>
       )}
 
-      {/* Right Panel: Chat Interface */}
-      {/* If artifact is active, it takes 1/3 width. Otherwise, it centers beautifully taking up a readable width */}
       <div
         className={`h-full bg-white transition-all duration-300 ${isArtifactActive ? "w-1/3" : "w-full max-w-4xl mx-auto shadow-lg"}`}
       >

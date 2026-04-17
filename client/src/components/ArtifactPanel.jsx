@@ -2,7 +2,14 @@
 import { useArtifactStore } from "../store/artifactStore";
 
 const ArtifactPanel = () => {
-  const { title, content, isGenerating } = useArtifactStore();
+  const { title, content, isGenerating, setSelectedText } = useArtifactStore();
+
+  const handleMouseUp = () => {
+    const selection = window.getSelection().toString().trim();
+    if (selection.length > 0) {
+      setSelectedText(selection);
+    }
+  };
 
   // Empty state
   if (!content && !isGenerating) {
@@ -28,15 +35,17 @@ const ArtifactPanel = () => {
 
   return (
     <div className="h-full flex flex-col">
-      {/* Document Header */}
       <div className="px-8 py-4 border-b border-gray-100 bg-white">
         <h2 className="text-xl font-semibold text-gray-800">
           {title || "Generated Document"}
         </h2>
       </div>
 
-      {/* Document Body */}
-      <div className="flex-1 p-8 overflow-y-auto whitespace-pre-wrap font-serif text-gray-700 leading-relaxed">
+      {/* Added onMouseUp here */}
+      <div
+        className="flex-1 p-8 overflow-y-auto whitespace-pre-wrap font-serif text-gray-700 leading-relaxed selection:bg-emerald-200"
+        onMouseUp={handleMouseUp}
+      >
         {content}
         {isGenerating && (
           <span className="inline-block w-2 h-4 ml-1 bg-emerald-500 animate-pulse" />
